@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <h1>Welcome to Our Restaurant</h1>
+        <p>Fresh food, fast delivery, and the best local menu in town.</p>
+        <a class="button" href="/services/">View Menu</a>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Restaurant hero">
+    </div>
+</section>
+
+<section class="section">
+    <h2>Our Menu</h2>
+    <div class="service-grid">
+        {% for service in services %}
+            <div class="card">
+                {% if service.image %}
+                    <img src="{{ service.image.url }}" alt="{{ service.name }}">
+                {% endif %}
+                <h3>{{ service.name }}</h3>
+                <p>{{ service.description|truncatechars:120 }}</p>
+            </div>
+        {% empty %}
+            <p>No services available yet. Add them in the admin panel.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

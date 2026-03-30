@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Contact Us</h2>
+
+{% if messages %}
+    <div class="message-list">
+        {% for msg in messages %}
+            <div class="alert">{{ msg }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Send</button>
+</form>
+
+{% endblock %}

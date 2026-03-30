@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-page">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span>Dashboard</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard/" class="active">Dashboard</a>
+            <a href="/services/">Services</a>
+            <a href="/contact/">Messages</a>
+            <a href="/about/">Profile</a>
+            <a href="/logout/">Logout</a>
+        </nav>
+    </aside>
+
+    <section class="dashboard-main">
+        <div class="dashboard-top">
+            <div>
+                <span class="eyebrow">Welcome back</span>
+                <h1>Hi, {{ request.user.username }}</h1>
+            </div>
+            <div class="top-actions">
+                <button class="button button-secondary">New Service</button>
+            </div>
+        </div>
+
+        <div class="stat-grid">
+            <div class="card stat-card dashboard-card-blue">
+                <span>Total Users</span>
+                <strong>{{ total_users }}</strong>
+            </div>
+            <div class="card stat-card dashboard-card-yellow">
+                <span>Total Services</span>
+                <strong>{{ total_services }}</strong>
+            </div>
+            <div class="card stat-card dashboard-card-red">
+                <span>Total Messages</span>
+                <strong>{{ total_messages }}</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-panel">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2>Manage Services</h2>
+                    <span class="panel-badge">Active</span>
+                </div>
+                <div class="service-grid dashboard-service-grid">
+                    {% for service in services %}
+                        <div class="card service-card">
+                            {% if service.image %}
+                                <img src="{{ service.image.url }}" alt="{{ service.name }}">
+                            {% endif %}
+                            <div class="service-card-body">
+                                <h3>{{ service.name }}</h3>
+                                <p>{{ service.description|truncatechars:100 }}</p>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p>No services found. Add services from the admin panel.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="panel-card messages-panel">
+                <div class="panel-header">
+                    <h2>Recent Messages</h2>
+                    <span class="panel-badge">Latest</span>
+                </div>
+                <div class="messages-list">
+                    {% for message in recent_messages %}
+                        <div class="card message-card">
+                            <strong>{{ message.name }}</strong>
+                            <span>{{ message.email }}</span>
+                            <p>{{ message.message|truncatechars:140 }}</p>
+                        </div>
+                    {% empty %}
+                        <p>No messages yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
